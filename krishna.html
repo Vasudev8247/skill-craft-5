@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Basic To-Do App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #fff;
+      padding: 30px;
+    }
+    .todo-container {
+      max-width: 500px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px 0;
+      width: 100%;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      background: #1e1e1e;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 5px;
+      position: relative;
+    }
+    .completed {
+      text-decoration: line-through;
+      color: #aaa;
+    }
+    .task-buttons {
+      margin-top: 5px;
+    }
+    .task-buttons button {
+      margin-right: 5px;
+      padding: 5px 10px;
+    }
+    .date-time {
+      font-size: 0.8em;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="todo-container">
+    <h2>To-Do App</h2>
+    <input type="text" id="taskInput" placeholder="Enter task..." />
+    <input type="datetime-local" id="taskTime" />
+    <button onclick="addTask()">Add Task</button>
+    <ul id="taskList"></ul>
+  </div>
+ <script>
+    function addTask() {
+      const taskText = document.getElementById("taskInput").value;
+      const taskTime = document.getElementById("taskTime").value;
+      if (taskText === "") return;
+
+      const li = document.createElement("li");
+
+      const span = document.createElement("span");
+      span.textContent = taskText;
+      li.appendChild(span);
+
+      if (taskTime) {
+        const timeSpan = document.createElement("div");
+        timeSpan.className = "date-time";
+        timeSpan.textContent = "Due: " + new Date(taskTime).toLocaleString();
+        li.appendChild(timeSpan);
+      }
+
+      const btnGroup = document.createElement("div");
+      btnGroup.className = "task-buttons";
+
+      const completeBtn = document.createElement("button");
+      completeBtn.textContent = "✔";
+      completeBtn.onclick = () => span.classList.toggle("completed");
+
+      const editBtn = document.createElement("button");
+      editBtn.textContent = "✏";
+      editBtn.onclick = () => {
+        const newText = prompt("Edit task:", span.textContent);
+        if (newText) span.textContent = newText;
+      };
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "🗑";
+      deleteBtn.onclick = () => li.remove();
+
+      btnGroup.appendChild(completeBtn);
+      btnGroup.appendChild(editBtn);
+      btnGroup.appendChild(deleteBtn);
+      li.appendChild(btnGroup);
+
+      document.getElementById("taskList").appendChild(li);
+
+      // Clear inputs
+      document.getElementById("taskInput").value = "";
+      document.getElementById("taskTime").value = "";
+    }
+  </script>
+ 
+</body>
+</html>
